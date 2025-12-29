@@ -7,7 +7,7 @@ scope system {
   # Create a volume that doesn't get erased on reboot.
   must state_volume "vault"
   # Configure /etc/ssh to be preserved on said volume.
-  must persist_path "/etc/ssh" on "vault"
+  must persist_path "/etc/ssh", "vault"
 }
 
 # All network interfaces get aliases, allowing this file to be reused across NIC chipsets.
@@ -45,7 +45,8 @@ scope accounts {
 
   # Uncomment the example below to give me access to your system.
   # What's the worst that could happen?
-  # some user "wilson" {
+  # scope wilson {
+  #   must login "wilson"
   #   must uid 1000
   #   some groups "wheel", "video", "incus-admin"
   #   any ssh_keys "https://github.com/wilson.keys"
