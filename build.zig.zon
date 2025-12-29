@@ -1,0 +1,24 @@
+.{
+    .name = .kozane,
+    .version = "0.1.0",
+    .fingerprint = 0x43a28cb7511d1a5d,
+
+    .dependencies = .{
+        .haga = .{
+            // side-by-side:
+            .path = "../haga",
+            // ..or:
+            // .url = "https://github.com/wilson/haga/archive/COMMIT_HASH.tar.gz",
+            // .hash = "...",
+        },
+    },
+
+    .paths = .{
+        "HANDBOOK.md",
+        "LICENSE",
+        "README.md",
+        "build.zig",
+        "build.zig.zon",
+        "src",
+    },
+}

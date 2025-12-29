@@ -1,6 +1,9 @@
-# user-specified overrides of defaults in skel/
+# Standard Zig
+/.zig-cache/
+/zig-out/
+# User-specified overrides of defaults in skel/
 /id.haga
 /architecture.haga
 /policy.haga
-# generated artifacts for human review
+# Generated artifacts for human review
 /debug/
