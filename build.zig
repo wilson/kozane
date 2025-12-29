@@ -43,15 +43,8 @@ pub fn build(b: *std.Build) void {
     exe.root_module.addOptions("config", options);
 
     b.installArtifact(exe);
-
-    // Run!
-    const run_cmd = b.addRunArtifact(exe);
-    run_cmd.step.dependOn(b.getInstallStep());
-    if (b.args) |args| {
-        run_cmd.addArgs(args);
-    }
-    const run_step = b.step("run", "Seal a system manifest");
-    run_step.dependOn(&run_cmd.step);
+    addRunStep(b, exe);
+    // addTestStep(b, target, optimize); (TODO)
 }
 
 // Not safe with random Internet files, but this .zon is trusted.
@@ -67,4 +60,20 @@ fn getVersion() []const u8 {
         }
     }
     @compileError("Could not extract \"version\" from build.zig.zon");
+}
+
+// Register "run" step
+fn addRunStep(b: *std.Build, exe: *std.Build.Step.Compile) void {
+    const run_cmd = b.addRunArtifact(exe);
+
+    // Ensure the artifact is installed before running
+    run_cmd.step.dependOn(b.getInstallStep());
+
+    // Pass CLI args: `zig build run -- --help`
+    if (b.args) |args| {
+        run_cmd.addArgs(args);
+    }
+
+    const run_step = b.step("run", "Seal a system manifest");
+    run_step.dependOn(&run_cmd.step);
 }
